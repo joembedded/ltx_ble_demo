@@ -1,5 +1,7 @@
-/* jodash.css - (C) JoEmbedded.de */
+/* jodash.css - (C)JoEmbedded.de  */
 :root {
+    --version: 'V1.03 / 15.02.2025';
+
     /* CSS Variablen, extern aenderbar! Farben mit Helligkeitswert*/
     --white100: #ffffff;
     --txtwhite97: #f8f8f8;
@@ -38,6 +40,8 @@
     --hdrheight: calc(16px + var(--fontrel)*32px);
     --ftrheight: calc(16px + var(--fontrel)*16px);
 
+    /* Nifty icon, taken from 'pico.css' use as e.g. <img width='128' style="content: var(--icon-loading);"> or background-image:, etc */
+    --icon-loading: url("data:image/svg+xml,%3Csvg fill='none' height='24' width='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' %3E%3Cstyle%3E g %7B animation: rotate 2s linear infinite; transform-origin: center center; %7D circle %7B stroke-dasharray: 75,100; stroke-dashoffset: -5; animation: dash 1.5s ease-in-out infinite; stroke-linecap: round; %7D @keyframes rotate %7B 0%25 %7B transform: rotate(0deg); %7D 100%25 %7B transform: rotate(360deg); %7D %7D @keyframes dash %7B 0%25 %7B stroke-dasharray: 1,100; stroke-dashoffset: 0; %7D 50%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -17.5; %7D 100%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -62; %7D %7D %3C/style%3E%3Cg%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='grey' stroke-width='4' /%3E%3C/g%3E%3C/svg%3E");
 }
 
 html,
@@ -69,17 +73,22 @@ input {
     font-size: inherit;
 }
 
+input:invalid {
+    border-color: var(--red);
+    outline: 0.2em solid var(--red);
+}
+
 input[type=checkbox] {
     margin: 0;
     width: 1em;
-    height: 1em; 
-    vertical-align: -0.125em; 
+    height: 1em;
+    vertical-align: -0.125em;
 }
 
 /* Fuer PWA: Hide Install button 'joInstallApp' until beforeinstallprompt fires */
-#joInstallApp { 
+#joInstallApp {
     display: none;
-  }
+}
 
 /* === Ein paar Animationen fuer die icons. Verwendung durch setzen der Klasse === */
 
@@ -87,11 +96,12 @@ input[type=checkbox] {
     position: relative;
     animation: joanblink 1s steps(2) infinite;
 }
+
 @keyframes joanblink {
     0% {
         opacity: 20%;
-    } 
-  }
+    }
+}
 
 /* Icon in Uhrzeiger rotieren */
 .jo-icon-ani-rotate::before {
@@ -199,16 +209,16 @@ input[type=checkbox] {
         0 0 10px #fff,
         0 0 30px #f77,
         0 0 100px #f33;
-  }
+}
 
-  .back-white {
+.back-white {
     background-color: var(--white100);
 }
 
 .back-black {
     background-color: var(--black0);
 }
-  
+
 
 /* === Bei Icons Hintergrundfarb im ::before festgelegt, kann nur via class gesetzt werden (z.B. fuer Animationen) ===*/
 .jo-icon-back-white {
@@ -237,8 +247,9 @@ input[type=checkbox] {
 
 /*--- Spacer (thin black line) (separate Menue items )---*/
 .jo-thin-hr {
-    border-bottom: 1px solid var(--midgray50);
-    margin: 0 0.5em;
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, var(--midgray50) 1em, var(--midgray50) calc(100% - 1em), rgba(0, 0, 0, 0) 100%);
 }
 
 /* Plaziert einen EIntrag in einer Flexbox (Mneues) rechts, z.B. fuer Menues */
@@ -248,6 +259,11 @@ input[type=checkbox] {
 
 .jo-font-small {
     font-size: 0.7em;
+}
+
+/* Rahmen 0.1em aussenrum */
+.jo-padding-s {
+    padding: 0.15em;
 }
 
 /* Element verstecken als Klasse einfacher */
@@ -309,6 +325,7 @@ input[type=checkbox] {
         /* align-items: center: Alle auf einer Linie */
         align-items: center;
     }
+
     /* header footer  ENDE */
 
     .jo-chcontent {
@@ -435,6 +452,7 @@ input[type=checkbox] {
                     &:hover {
                         transition: all ease var(--scrollms);
                         background-color: var(--hovergray75);
+                        border-radius: 0.3em;
                     }
                 }
 
@@ -458,8 +476,13 @@ input[type=checkbox] {
                     padding: 0.5em;
                     display: flex;
                     flex-direction: column;
-                }
 
+                    & .jo-stdcanvas {
+                        height: calc((100svh - var(--hdrheight) - var(--ftrheight)) * 0.66);
+                        /* background-color: #FF0; */
+                    }
+
+                }
             }
         }
     }
@@ -510,6 +533,7 @@ dialog {
         max-height: calc(85vh - 5em);
         padding: 0.8em;
     }
+
     .jo-dialog-buttonclose {
         margin: 0;
         position: absolute;

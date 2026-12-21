@@ -8,7 +8,6 @@ Ein Dashboard fuer LTX Data Logger als PWA
 -->
 
 
-
 <html lang="en">
 
 <head>
@@ -16,7 +15,8 @@ Ein Dashboard fuer LTX Data Logger als PWA
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta meta property="og:title" content="BlxDashboard" />
-    <meta property="og:description" content="Dashboard for LTX Data Loggers with BLE, LTE, LTE-M, LTE-NB, Satellite, ..." />
+    <meta property="og:description"
+        content="Dashboard for LTX Data Loggers with BLE, LTE, LTE-M, LTE-NB, Satellite, ..." />
     <meta name="description" content="Dashboard for LTX Data Loggers with BLE, LTE, LTE-M, LTE-NB, Satellite, ..." />
 
     <!-- Pfad 'preview' zeigt in Release immer auf volle URL (nur dann als Link-Preview-Bild immer korrekt darstellbar) -->
@@ -80,11 +80,12 @@ Ein Dashboard fuer LTX Data Logger als PWA
             </span>
             &nbsp;&nbsp;
             <!-- Headerzeile - mit Test fuer die Internationalisierung (intmain_i18n.js) -->
-            <span>BlxDashboard</span>  &nbsp;&nbsp;<span class="jo-font-small"> Preview </span>
+            <span>BlxDashboard</span> &nbsp;&nbsp;<span class="jo-font-small"> <i class="bi bi-github">-Version</i>
+            </span>
 
             <!-- Positionerung rechts ims Menue, das selbe geht auch im Footer  -->
             <span class="jo-menu-right">
-                
+
                 <!-- 
                 <i class="bi-translate jo-icon-ani-beat"></i>
                 :'<span data-ll="Language">?</span>', 
@@ -111,15 +112,14 @@ Ein Dashboard fuer LTX Data Logger als PWA
                         <span data-ll="Main Content">Main Content</span>
                     </div>
 
-                    <div id="sidebutton-terminal" class="jo-sibu jo-disabled">
-                        <i class="bi-terminal"></i>
-                        <span data-ll="Terminal">Terminal</span>
-                    </div>
-
-                    <!-- Grafik erstmal disabled, zeigt auch class jo-disabled -->
                     <div id="sidebutton-graph" class="jo-sibu jo-disabled">
                         <i class="bi-graph-up"></i>
                         <span data-ll="Graphics">Graphics</span>
+                    </div>
+
+                    <div id="sidebutton-terminal" class="jo-sibu jo-disabled">
+                        <i class="bi-terminal"></i>
+                        <span data-ll="Terminal">Terminal</span>
                     </div>
 
                     <div class="jo-thin-hr"></div>
@@ -192,7 +192,7 @@ Ein Dashboard fuer LTX Data Logger als PWA
                                 FW: V<span id="blxFW">-</span>
 
                                 &nbsp;
-                                <i class ="bi-music-note"></i>:
+                                <i class="bi-music-note"></i>:
                                 <input disabled type="checkbox" id="blxEcholot">
                                 <br>
                                 <br>
@@ -225,7 +225,8 @@ Ein Dashboard fuer LTX Data Logger als PWA
                                 </span>
 
                                 <span id="blxSyncButtonSpan" style="display:none">
-                                    <button disabled id="blxSyncButton" data-ll="Synchronize Time">Synchronize Time</button>
+                                    <button disabled id="blxSyncButton" data-ll="Synchronize Time">Synchronize
+                                        Time</button>
                                     <br class="mobile-br">
                                     <span data-ll="Delta">Delta</span>: <span id="blxSync">-</span>
                                     <br>
@@ -233,7 +234,8 @@ Ein Dashboard fuer LTX Data Logger als PWA
                                 </span>
 
                                 <span id="blxUploadButtonSpan" style="display:none">
-                                    <button disabled id="blxUploadButton" data-ll="Load Data from Device">Load Data from Device</button>
+                                    <button disabled id="blxUploadButton" data-ll="Load Data from Device">Load Data from
+                                        Device</button>
                                     <br class="mobile-br">
                                     <span id="blxGraph"></span>
                                     <br>
@@ -246,6 +248,12 @@ Ein Dashboard fuer LTX Data Logger als PWA
                                 <span data-ll="Values">Values</span>: <span id="blxMeasureData">-</span>
                                 <br>
                                 <br>
+                                <!-- Span RAW for Loggers AND Sensors Special Data (e.g. Radar-Raw)-->
+                                <span id="blxRawSpan" style="display:none">
+                                    <button disabled id="blxRawButton" data-ll="Raw Scan">Raw Scan</button>
+                                    <br>
+                                    <br>
+                                </span>
 
                                 <span id="blxClearButtonSpan" style="display:none">
                                     <button disabled id="blxClearButton" data-ll="Clear Memory">Clear Memory</button>
@@ -254,10 +262,13 @@ Ein Dashboard fuer LTX Data Logger als PWA
                                 </span>
 
                                 <span id="blxParametersSpan" style="display:none; white-space: nowrap;">
-                                    <button disabled id="blxParametersButton" data-ll="Device Parameter">Device Parameter</button>
+                                    <!-- New Editor -->
+                                    <button disabled id="blxIParamsButton" data-ll="Device Parameter">Device
+                                        Parameter</button>
+                                    <!-- Fuer Service -->
                                     <br class="mobile-br">
-                                    <button disabled id="blxSysParButton" data-ll="Device SysPar">Device SysPar</button>
-
+                                    <button disabled id="blxServiceParametersButton" data-ll="Service Parameter">Service
+                                        Parameter</button>
                                     <br>
                                 </span>
 
@@ -269,6 +280,19 @@ Ein Dashboard fuer LTX Data Logger als PWA
                         <!-- BLX Elemente fuer Haupseite ENDE -->
 
                     </div>
+
+                    <div id="section_graphics" class="jo-user-section" style="display:none;">
+                        <div><b data-ll="Graphics">Graphics</b> <i class="bi-graph-up"></i>
+                            <span style="float:right">
+                                <button id="button-close-graphics">&#10006;</button>
+                            </span>
+                            <hr>
+                        </div>
+                        <div id="blxCanvasDiv" class="jo-stdcanvas">
+                            <canvas id="blxCanvas"></canvas>
+                        </div>
+                    </div>
+
 
                     <div id="section_terminal" class="jo-user-section">
                         <div><b data-ll="Terminal">Terminal</b> <i class="bi-terminal"></i>
@@ -294,8 +318,8 @@ Ein Dashboard fuer LTX Data Logger als PWA
                     Offline</span>
             </div>
 
-            <div id="blxAutoPIN" class="red back-white" style="display:none">
-                &nbsp;<i class="bi-shield-fill-exclamation  jo-icon-ani-blink"></i> AutoPIN &nbsp;
+            <div id="blxAutoPIN" class="red back-white jo-padding-s" style="display:none;">
+                <i class="bi-shield-fill-exclamation  jo-icon-ani-blink"></i> AutoPIN enabled
             </div>
             <!-- Debug-Button einfach mal da, bei Bedarf aktivieren -->
             <button hidden id="button-debug">(DEBUG)</button>
