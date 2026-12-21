@@ -1,4 +1,4 @@
-FROM php:8.2-apache
+FROM php:8.6-apache
 
 LABEL org.opencontainers.image.source='https://github.com/DECAF/ltx-ble-dashboard'
 LABEL org.opencontainers.image.url='https://decaf.de'
